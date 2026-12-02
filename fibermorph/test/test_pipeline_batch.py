@@ -101,6 +101,8 @@ class TestBatchCurvatureUsesPublishedMethod:
 
     @staticmethod
     def _expected():
+        # Note that float_precision has been deprecated as of pandas 3.1.0, but the new parser *should* give the same results as "round_trip".
+        # See https://github.com/pandas-dev/pandas/issues/64395 for discussion.
         return pd.read_csv(
             GOLDEN / "reference_v031" / "synthetic_curv__window50px__summary.csv",
             float_precision="round_trip",
