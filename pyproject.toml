@@ -11,7 +11,7 @@ readme = "README.md"
 homepage = "https://github.com/lasisilab/fibermorph"
 repository = "https://github.com/lasisilab/fibermorph"
 requires-python = "==3.14.10"
-dependences = [
+dependencies = [
     "numpy==2.5.5",
     "joblib==1.6.0",
     "pandas==3.1.2",
@@ -37,12 +37,11 @@ dev=[
     "isort==9.0.2",
     "pre-commit==4.7.0"
 ]
-
-[tool.cibuildwheel]
-build-frontend = "build"
-
-[project.optional-dependencies]
 raw  = ["rawpy==0.28.0"]
 viz  = ["matplotlib==3.11.2", "seaborn==0.13.2"]
 gui  = ["streamlit==1.67.0", "matplotlib==3.11.2", "seaborn==0.13.2"]
 sam2 = []   # install separately: pip install git+https://github.com/facebookresearch/segment-anything-2
+
+[tool.cibuildwheel]
+build-frontend = "build"
+
