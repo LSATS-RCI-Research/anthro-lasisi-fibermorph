@@ -1,0 +1,16 @@
+global:
+  imagePullSecrets:
+    - name: dockerhub-pull
+
+ingress:
+  hostname: fibermorph-staging.apps.gnosis.lsa.umich.edu
+
+image:
+  registry: docker.io
+  repository: lsatsrciresearch/fibermorph
+  tag: latest # Change this to edge eventually?
+  pullPolicy: Always
+
+application:
+  logLevel: debug
+  disableDocs: true
