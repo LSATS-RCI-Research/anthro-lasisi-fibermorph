@@ -1,0 +1,46 @@
+version: 2
+updates:
+  - package-ecosystem: poetry
+    target-branch: fibermorph-dev
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    target-branch: fibermorph-dev
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+        default-days: 7
+    groups:
+      docker:
+        patterns:
+          - '*'
+  - package-ecosystem: docker-compose
+    target-branch: fibermorph-dev
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+        default-days: 7
+    groups:
+      docker-compose:
+        patterns:
+          - '*'
+  - package-ecosystem: github-actions
+    target-branch: fibermorph-dev
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+        default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'
