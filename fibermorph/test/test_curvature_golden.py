@@ -46,6 +46,8 @@ ATOL = 1e-12
 
 def _read_reference(directory, stem, window_text, kind):
     path = directory / f"{stem}__window{window_text}__{kind}.csv"
+    # Note that float_precision has been deprecated as of pandas 3.1.0, but the new parser *should* give the same results as "round_trip".
+    # See https://github.com/pandas-dev/pandas/issues/64395 for discussion.
     return pd.read_csv(path, float_precision="round_trip")
 
 

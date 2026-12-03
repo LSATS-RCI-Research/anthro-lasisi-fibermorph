@@ -26,7 +26,7 @@ conda create -n fibermorph_env python=3.11
 conda activate fibermorph_env
 
 # Install fibermorph with the GUI
-pip install "fibermorph[gui]"
+poetry install --with gui
 
 # Launch the interactive GUI on your own machine
 fibermorph-gui --local

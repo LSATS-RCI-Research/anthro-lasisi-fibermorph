@@ -1,5 +1,5 @@
 # ── Stage 1: CPU-only (default) ─────────────────────────────────────────────
-FROM python:3.11-slim-bookworm AS cpu
+FROM python:3.14.10-slim-bookworm@sha256:59f6892d5620527923071f2ae8c374f90a9208728b70ff6e72e80d75ae2dc8ff AS cpu
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

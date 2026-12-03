@@ -409,6 +409,8 @@ def _run_cli(image_dir, out_dir, *extra):
 
     (run_dir,) = out_dir.glob("*_fibermorph_curvature")
     (summary,) = run_dir.glob("curvature_summary_data_*.csv")
+    # Note that float_precision has been deprecated as of pandas 3.1.0, but the new parser *should* give the same results as "round_trip".
+    # See https://github.com/pandas-dev/pandas/issues/64395 for discussion.
     return run_dir, pd.read_csv(summary, index_col=0, float_precision="round_trip")
 
 

@@ -106,7 +106,7 @@ def compute_radial_profile(
          radial_cv, n_radial_peaks, asymmetry_index
     """
     cy, cx = props.centroid
-    max_r  = max(2, int(props.major_axis_length * 0.65))
+    max_r  = max(2, int(props.axis_major_length * 0.65))
     H, W   = binary_img.shape
     binary_f = (binary_img > 0).astype(np.float32)
 
@@ -207,7 +207,7 @@ def extract_features_from_array(
         return None
     props = rp_list[0]
 
-    aspect_ratio    = props.major_axis_length / (props.minor_axis_length + 1e-10)
+    aspect_ratio    = props.axis_major_length / (props.axis_minor_length + 1e-10)
     eccentricity    = props.eccentricity
     orientation_deg = float(np.degrees(props.orientation))
 
