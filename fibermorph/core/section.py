@@ -57,15 +57,15 @@ def section_props(
             region.label,
             region.centroid,
             scipy.spatial.distance.euclidean(im_center, region.centroid),
-            region.filled_area,
-            region.minor_axis_length,
-            region.major_axis_length,
+            region.area_filled,
+            region.axis_minor_length,
+            region.axis_major_length,
             region.eccentricity,
-            region.filled_image,
+            region.image_filled,
             region.bbox,
         ]
         for region in props
-        if region.minor_axis_length >= minpixel and region.major_axis_length <= maxpixel
+        if region.axis_minor_length >= minpixel and region.axis_major_length <= maxpixel
     ]
     props_df = pd.DataFrame(
         props_df,

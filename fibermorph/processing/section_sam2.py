@@ -173,7 +173,7 @@ def _watershed_segment(
     n_size_rejected = 0
     for region in regionprops(labels):
         n_regions += 1
-        maj = region.major_axis_length
+        maj = region.axis_major_length
         if not (min_px <= maj <= max_px):
             n_size_rejected += 1
             continue
