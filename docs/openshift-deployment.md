@@ -11,7 +11,20 @@ application whenever a yet-to-be-determined tag or release is created.
 - Create a Secret named `dockerhub-pull` with the lsatsrciresearch team DockerHub pull credentials (available in passwordstate). This will allow OpenShift to pull the image from DockerHub.
 
 ## Build and Push Docker Image
-1. Build the multi-arch Docker image locally and then push to DockerHub:
+1. Switch to the docker-container driver to enable building multi-arch images. 
+   If you haven't already created a builder instance, you can do so with the following command:
+      ```bash
+      docker buildx create --name multiarch --driver docker-container --bootstrap --use
+      ```
+   If you have already created the builder instance, you can switch to it with:
+      ```bash
+      docker buildx use multiarch
+      ```
+   After running the build, you can switch back to the default builder with:
+      ```bash
+      docker buildx use default
+      ```
+2. Build the multi-arch Docker image locally and then push to DockerHub:
    ```bash
    docker buildx build \
     --platform linux/amd64,linux/arm64 \
