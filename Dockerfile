@@ -1,14 +1,10 @@
 # ── Stage 1: CPU-only (default) ─────────────────────────────────────────────
-FROM python:3.14.10-slim-bookworm@sha256:59f6892d5620527923071f2ae8c374f90a9208728b70ff6e72e80d75ae2dc8ff AS builder
+FROM python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    STREAMLIT_SERVER_HEADLESS=true \
-    STREAMLIT_SERVER_PORT=7860 \
-    STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
-    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
     POETRY_VERSION=2.5.3 \
     POETRY_HOME="/opt/poetry" \
     POETRY_VIRTUALENVS_IN_PROJECT=true \
@@ -24,11 +20,19 @@ WORKDIR /app
 COPY pyproject.toml poetry.lock ./
 # Install production dependencies into /app/.venv using BuildKit cache
 RUN --mount=type=cache,target=/root/.cache/pypoetry \
-    poetry install --only main,gui --no-root
+    poetry install --with gui --no-root
+
+COPY . /app
+RUN poetry install --only-root
 
 # --- Stage 2: Runtime ---
-FROM python:3.14.10-slim-bookworm@sha256:59f6892d5620527923071f2ae8c374f90a9208728b70ff6e72e80d75ae2dc8ff AS cpugui
-ENV VIRTUAL_ENV="/app/.venv" \
+FROM python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS cpu
+
+ENV STREAMLIT_SERVER_HEADLESS=true \
+    STREAMLIT_SERVER_PORT=7860 \
+    STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    VIRTUAL_ENV="/app/.venv" \
     PATH="/app/.venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -40,7 +44,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
     libsm6 \
     libxext6 \
-    tini \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -55,7 +58,6 @@ EXPOSE 7860
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
   CMD curl -fsS http://127.0.0.1:7860/_stcore/health || exit 1
 
-ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["fibermorph-gui"]
 
 
