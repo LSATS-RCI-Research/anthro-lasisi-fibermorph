@@ -12,6 +12,7 @@ import pytest
 
 from fibermorph.gui import launcher
 
+IN_GITHUB_ACTIONS = os.getenv("GITHUB_ACTIONS") == "true"
 
 def test_skip_email_prompt_creates_when_absent(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))          # Path.home() honors HOME on POSIX
@@ -155,7 +156,7 @@ def test_main_reads_sys_argv_by_default(run_launcher, monkeypatch):
     seen = run_launcher(None)
     assert seen["local_env"] == "1"
 
-
+@pytest.mark.skipif(IN_GITHUB_ACTIONS, reason="Launcher call fails because Streamlit not installed in GitHub Actions")
 def test_help_documents_local_flag(capsys):
     with pytest.raises(SystemExit) as exc:
         launcher.main(["--help"])
@@ -227,7 +228,7 @@ def test_hosted_mode_leaves_address_and_port_to_streamlit(run_launcher, monkeypa
 def test_option_value(args, expected):
     assert launcher._option_value(args, "--server.port") == expected
 
-
+@pytest.mark.skipif(IN_GITHUB_ACTIONS, reason="Streamlit isn't installed in GitHub Actions")
 def test_help_says_how_the_defaults_interact_with_streamlit_settings(capsys):
     with pytest.raises(SystemExit):
         launcher.main(["--help"])
