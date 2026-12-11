@@ -20,10 +20,6 @@ application whenever a yet-to-be-determined tag or release is created.
       ```bash
       docker buildx use multiarch
       ```
-   After running the build, you can switch back to the default builder with:
-      ```bash
-      docker buildx use default
-      ```
 2. Build the multi-arch Docker image locally and then push to DockerHub:
    ```bash
    docker buildx build \
@@ -31,6 +27,11 @@ application whenever a yet-to-be-determined tag or release is created.
     --tag lsatsrciresearch/fibermorph:latest \
     --push .
    ```
+3. After running the build, you can switch back to the default docker builder with:
+      ```bash
+      docker buildx use default
+      ```
+
 
 ## Deploy to OpenShift
 1. Install the OpenShift CLI (`oc`) if you haven't already.
@@ -41,4 +42,10 @@ application whenever a yet-to-be-determined tag or release is created.
     ```
 4. Install the helm chart for the FiberMorph application:
     ```bash
-   helm install {release} charts/fibermorph -f charts/fibermorph/values.{release}.yaml
+   helm install {release} charts/fibermorph -f charts/fibermorph/values/values-{release}.yaml
+   ```
+   OR if the release was previously installed, upgrade it with:
+    ```bash
+   helm upgrade {release} charts/fibermorph -f charts/fibermorph/values/values-{release}.yaml
+   ```
+   
