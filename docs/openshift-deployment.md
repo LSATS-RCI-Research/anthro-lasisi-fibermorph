@@ -14,9 +14,9 @@ application whenever a yet-to-be-determined tag or release is created.
 1. Build the multi-arch Docker image locally and then push to DockerHub:
    ```bash
    docker buildx build \
-  --platform linux/amd64,linux/arm64 \
-  --tag lsatsrciresearch/fibermorph:latest \
-  --push .
+    --platform linux/amd64,linux/arm64 \
+    --tag lsatsrciresearch/fibermorph:latest \
+    --push .
    ```
 
 ## Deploy to OpenShift
