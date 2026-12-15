@@ -139,3 +139,4 @@ coverage.xml
 *.tiff
 
 01_test-images/
+/.streamlit/secrets.toml

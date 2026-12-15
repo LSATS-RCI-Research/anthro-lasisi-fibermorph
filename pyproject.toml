@@ -39,7 +39,7 @@ dev=[
 ]
 raw  = ["rawpy==0.28.0"]
 viz  = ["matplotlib==3.11.2", "seaborn==0.13.2"]
-gui  = ["streamlit==1.67.0", "matplotlib==3.11.2", "seaborn==0.13.2"]
+gui  = ["streamlit[auth]==1.68.0", "matplotlib==3.11.2", "seaborn==0.13.2"]
 sam2 = []   # install separately: pip install git+https://github.com/facebookresearch/segment-anything-2
 
 [tool.cibuildwheel]
