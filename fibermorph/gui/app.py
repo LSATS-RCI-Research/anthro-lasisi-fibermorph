@@ -483,13 +483,14 @@ _UPLOAD_TYPES = inputs.UPLOAD_TYPES
 # ---------------------------------------------------------------------------
 # Login screen
 # ---------------------------------------------------------------------------
-if not st.user.is_logged_in:
+if not st.user.is_logged_in and not _LOCAL:
     if st.button("Log in with U-M Okta"):
         st.login()
     st.stop()
 
-if st.button("Log out"):
-    st.logout()
+if not _LOCAL:
+    if st.button("Log out"):
+        st.logout()
 
 # ---------------------------------------------------------------------------
 # Sidebar: brand + navigation + status (replaces the top tab bar)
