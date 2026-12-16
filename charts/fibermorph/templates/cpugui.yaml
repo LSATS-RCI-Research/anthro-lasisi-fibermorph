@@ -25,6 +25,15 @@ spec:
           ports:
             - name: "cpu-gui"
               containerPort: 7860
+          volumeMounts:
+            - name: secrets-toml-volume
+              mountPath: /app/.streamlit/secrets.toml
+              subPath: secrets.toml
+              readOnly: true
+      volumes:
+        - name: secrets-toml-volume
+          secret:
+            secretName: secrets-toml
 ---
 apiVersion: v1
 kind: Service

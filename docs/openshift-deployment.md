@@ -9,6 +9,14 @@ application whenever a yet-to-be-determined tag or release is created.
 ## OpenShift Setup
 - Create a new project in OpenShift for the FiberMorph application.
 - Create a Secret named `dockerhub-pull` with the lsatsrciresearch team DockerHub pull credentials (available in passwordstate). This will allow OpenShift to pull the image from DockerHub.
+- Create a secret to hold the secrets.toml file with the Okta configuration. First make sure you're logged into the 
+  Openshift cluster--copy the login command from the OpenShift web console--and have the fibermorph project selected.
+  `oc project` will show your currently selected project, and `oc project <project-name>` will switch to the 
+  specified project. Then run the following command to create the secret (note that this only needs to be done one 
+  time):
+   ```bash
+   oc create secret generic secrets-toml --from-file=.streamlit/secrets.toml
+   ```
 
 ## Build and Push Docker Image
 1. Switch to the docker-container driver to enable building multi-arch images. 
