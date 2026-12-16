@@ -6,7 +6,8 @@ server's SAM2 checkpoint path is not shown anywhere (the Run Remote view's
 checkpoint box, which only fills in an SBATCH script, starts empty). Uploads
 must be measured separately even when file names repeat, and must report the
 uploaded file names, not the names of the temporary files. The Run Local view
-must tell people to start local mode with `fibermorph-gui --local`.
+must tell people to start local mode with `fibermorph-gui --local`. Hosted-view
+tests simulate a logged-in user; the login gate is checked separately.
 """
 
 import io
@@ -31,11 +32,13 @@ needs_upload_support = pytest.mark.skipif(
 )
 
 
-def _run_app(monkeypatch, local, view="section", env=None, sam2_ok=None):
+def _run_app(monkeypatch, local, view="section", env=None, sam2_ok=None,
+             authenticated=True):
     """Run the app once in hosted or local mode and return the AppTest.
 
     sam2_ok=True/False pretends SAM2 can/cannot run (package + CUDA GPU);
-    None leaves the real check in place.
+    None leaves the real check in place. Hosted runs authenticate by default;
+    authenticated=False exercises the login gate. Local runs stay logged out.
     """
     if sam2_ok is not None:
         from fibermorph.processing import section_sam2
@@ -51,6 +54,7 @@ def _run_app(monkeypatch, local, view="section", env=None, sam2_ok=None):
         else:
             monkeypatch.setenv(name, value)
     at = AppTest.from_file(APP_PATH, default_timeout=120)
+    at.user["is_logged_in"] = not local and authenticated
     at.session_state["active_view"] = view
     at.run()
     assert not at.exception, [e.value for e in at.exception]
@@ -89,6 +93,29 @@ def _rendered_text(at):
     walk(at.main)
     walk(at.sidebar)
     return out
+
+
+# ---------------------------------------------------------------------------
+# Authentication
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("view", ["section", "curvature", "local", "remote"])
+def test_hosted_requires_login_before_rendering_views(monkeypatch, view):
+    at = _run_app(monkeypatch, local=False, view=view, authenticated=False)
+    assert _labels(at.button) == ["Log in with U-M Okta"]
+    assert not at.sidebar.button
+    assert not at.file_uploader
+    assert not at.text_input
+
+
+@pytest.mark.parametrize("view", ["section", "curvature", "local", "remote"])
+def test_local_does_not_require_login(monkeypatch, view):
+    at = _run_app(monkeypatch, local=True, view=view)
+    assert "Log in with U-M Okta" not in _labels(at.button)
+    assert "Log out" not in _labels(at.button)
+    assert _labels(at.sidebar.button) == [
+        "Cross-Section", "Curvature", "Run Local", "Run Remote",
+    ]
 
 
 # ---------------------------------------------------------------------------
